@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UK General Elections 21st Century Visualization</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <h1>🇬🇧 UK General Elections</h1>
+            <p class="subtitle">21st Century Electoral Data Visualization (2001-2024)</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <button class="nav-btn active" data-view="overview">Overview</button>
+            <button class="nav-btn" data-view="historical">Historical Trends</button>
+            <button class="nav-btn" data-view="2024">2024 Election</button>
+            <button class="nav-btn" data-view="constituency">Constituency Map</button>
+        </div>
+    </nav>
+
+    <main class="content">
+        <div class="container">
+            <!-- Overview Section -->
+            <section id="overview" class="view-section active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Constituencies (2024)</h3>
+                        <p class="stat-value" id="total-constituencies">-</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Highest Turnout</h3>
+                        <p class="stat-value" id="highest-turnout">-</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Largest Majority</h3>
+                        <p class="stat-value" id="largest-majority">-</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Leading Party</h3>
+                        <p class="stat-value" id="leading-party">-</p>
+                    </div>
+                </div>
+
+                <div class="charts-row">
+                    <div class="chart-container">
+                        <h3>Party Distribution 2024</h3>
+                        <canvas id="partyDistributionChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h3>Votes by Country</h3>
+                        <canvas id="countryVotesChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-container full-width">
+                    <h3>Turnout Distribution</h3>
+                    <canvas id="turnoutChart"></canvas>
+                </div>
+            </section>
+
+            <!-- Historical Trends Section -->
+            <section id="historical" class="view-section">
+                <div class="controls">
+                    <label for="election-select">Select Election Year:</label>
+                    <select id="election-select">
+                        <option value="all">All Years</option>
+                    </select>
+                </div>
+                
+                <div class="chart-container full-width">
+                    <h3>Party Vote Share Over Time</h3>
+                    <canvas id="historicalTrendChart"></canvas>
+                </div>
+
+                <div class="chart-container full-width">
+                    <h3>Turnout Trends</h3>
+                    <canvas id="turnoutTrendChart"></canvas>
+                </div>
+
+                <div class="data-table-container">
+                    <h3>Historical Results by Constituency</h3>
+                    <table id="historical-table">
+                        <thead>
+                            <tr>
+                                <th>Constituency</th>
+                                <th>Country/Region</th>
+                                <th>Election</th>
+                                <th>Turnout</th>
+                                <th>Winner</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 2024 Election Section -->
+            <section id="2024" class="view-section">
+                <div class="results-summary">
+                    <div class="party-result" data-party="Lab">
+                        <span class="party-label">Labour</span>
+                        <span class="party-seats" id="lab-seats">0</span>
+                    </div>
+                    <div class="party-result" data-party="Con">
+                        <span class="party-label">Conservative</span>
+                        <span class="party-seats" id="con-seats">0</span>
+                    </div>
+                    <div class="party-result" data-party="LD">
+                        <span class="party-label">Liberal Democrats</span>
+                        <span class="party-seats" id="ld-seats">0</span>
+                    </div>
+                    <div class="party-result" data-party="SNP">
+                        <span class="party-label">SNP</span>
+                        <span class="party-seats" id="snp-seats">0</span>
+                    </div>
+                    <div class="party-result" data-party="Green">
+                        <span class="party-label">Green</span>
+                        <span class="party-seats" id="green-seats">0</span>
+                    </div>
+                    <div class="party-result" data-party="RUK">
+                        <span class="party-label">Reform UK</span>
+                        <span class="party-seats" id="ruk-seats">0</span>
+                    </div>
+                    <div class="party-result" data-party="PC">
+                        <span class="party-label">Plaid Cymru</span>
+                        <span class="party-seats" id="pc-seats">0</span>
+                    </div>
+                    <div class="party-result" data-party="other">
+                        <span class="party-label">Others</span>
+                        <span class="party-seats" id="other-seats">0</span>
+                    </div>
+                </div>
+
+                <div class="chart-container full-width">
+                    <h3>Votes by Party (2024)</h3>
+                    <canvas id="votesByPartyChart"></canvas>
+                </div>
+
+                <div class="data-table-container">
+                    <h3>2024 Constituency Results</h3>
+                    <input type="text" id="search-2024" placeholder="Search constituencies...">
+                    <table id="2024-table">
+                        <thead>
+                            <tr>
+                                <th>Constituency</th>
+                                <th>Country</th>
+                                <th>Winner</th>
+                                <th>Party</th>
+                                <th>Majority</th>
+                                <th>Turnout %</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Constituency Map Section -->
+            <section id="constituency" class="view-section">
+                <div class="map-controls">
+                    <label for="map-country">Filter by Country:</label>
+                    <select id="map-country">
+                        <option value="all">All Countries</option>
+                        <option value="England">England</option>
+                        <option value="Scotland">Scotland</option>
+                        <option value="Wales">Wales</option>
+                        <option value="Northern Ireland">Northern Ireland</option>
+                    </select>
+                    
+                    <label for="map-party">Highlight Party:</label>
+                    <select id="map-party">
+                        <option value="none">None</option>
+                        <option value="Lab">Labour</option>
+                        <option value="Con">Conservative</option>
+                        <option value="LD">Liberal Democrats</option>
+                        <option value="SNP">SNP</option>
+                        <option value="Green">Green</option>
+                        <option value="RUK">Reform UK</option>
+                    </select>
+                </div>
+
+                <div class="constituency-list">
+                    <h3>Constituency Details</h3>
+                    <div id="constituency-details"></div>
+                </div>
+
+                <div class="chart-container full-width">
+                    <h3>Vote Distribution by Constituency</h3>
+                    <canvas id="constituencyVoteChart"></canvas>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <p>UK General Elections Visualization | Data sourced from electoral records</p>
+            <p>Created with Chart.js and PapaParse</p>
+        </div>
+    </footer>
+
+    <script src="js/data-loader.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

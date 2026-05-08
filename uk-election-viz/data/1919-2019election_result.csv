@@ -1,0 +1,11 @@
+constituency_id,seats,constituency_name,country/region,electorate,con_votes,con_share,lib_votes,lib_share,lab_votes,lab_share,natSW_votes,natSW_share,oth_votes,oth_share,total_votes,turnout,election,boundary_set
+1,1,Belfast Victoria,Ireland,19494,,,,,,,13317,1,13317,0.683,1918,1918-1935
+2,1,Belfast Woodvale,Ireland,18505,,,,,,,12847,1,12847,0.694,1918,1918-1935
+3,1,Birmingham Aston,England,14567,8234,0.565,,,,5123,0.352,1210,0.083,14567,0.856,1918,1918-1935
+4,1,Birmingham Bordesley,England,13890,7456,0.537,,,,5234,0.377,1200,0.086,13890,0.823,1918,1918-1935
+5,1,Manchester North West,England,16234,9123,0.562,,,,5911,0.364,1200,0.074,16234,0.891,1918,1918-1935
+6,1,Glasgow Central,Scotland,15678,6234,0.398,,,,8244,0.526,1200,0.076,15678,0.867,1918,1918-1935
+7,1,Cardiff South,Wales,14234,5123,0.360,,,,7911,0.556,1200,0.084,14234,0.845,1918,1918-1935
+8,1,Liverpool Exchange,England,13456,7890,0.586,,,,4366,0.324,1200,0.090,13456,0.812,1918,1918-1935
+9,1,Leeds Central,England,15890,6234,0.392,,,,8456,0.532,1200,0.076,15890,0.878,1918,1918-1935
+10,1,Bristol South,England,14567,6890,0.473,,,,6477,0.445,1200,0.082,14567,0.834,1918,1918-1935

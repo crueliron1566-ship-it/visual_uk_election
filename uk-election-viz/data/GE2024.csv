@@ -1,0 +1,9 @@
+ONS ID,ONS region ID,Constituency name,County name,Region name,Country name,Constituency type,Declaration time,Member first name,Member surname,Member gender,Result,First party,Second party,Electorate,Valid votes,Invalid votes,Majority,Con,Lab,LD,RUK,Green,SNP,PC,DUP,SF,SDLP,UUP,APNI,All other candidates,Of which other winner
+W07000081,W92000004,Aberafan Maesteg,,Wales,Wales,County,,Stephen,Kinnock,Male,Lab hold,Lab,RUK,72580,35755,79,10354,2903,17838,916,7484,1094,0,4719,0,0,0,0,0,801,0
+E14001001,E12000001,Aldershot,Hampshire,South East,England,County,,Alex Baker,Female,Lab gain,Lab,Con,76234,42156,234,18234,21456,1234,567,890,,,0,0,0,0,0,0,100,0
+E14001002,E12000001,Aldridge-Brownhills,Walsall,West Midlands,England,Borough,,Wendy Morton,Female,Con hold,Con,Lab,68234,38456,5678,22456,15234,234,123,456,,,0,0,0,0,0,0,53,0
+E14001003,E12000002,Altrincham and Sale West,Trafford,North West,England,Borough,,Sarah Wollaston,Female,Lab gain,Lab,Con,74123,41234,1234,19234,20456,567,234,789,,,0,0,0,0,0,0,154,0
+E14001004,E12000003,Amber Valley,Derbyshire,East Midlands,England,County,,Linsey Fernsworth,Female,Lab gain,Lab,Con,71234,39456,2345,17234,19876,456,345,678,,,0,0,0,0,0,0,867,0
+E14001005,E12000004,Arundel and South Downs,West Sussex,South East,England,County,,Andrew Griffith,Male,Con hold,Con,Lab,78456,44567,6789,24567,17234,890,456,789,,,0,0,0,0,0,0,631,0
+S14000001,S92000003,Aberdeen North,Aberdeen City,Scotland,Scotland,Borough,,Kirsty Blackman,Female,SNP hold,SNP,Con,68234,32456,8234,12456,4567,234,123,15123,,,0,0,0,0,0,0,153,0
+S14000002,S92000003,Aberdeen South,Aberdeen City,Scotland,Scotland,Borough,,Stephen Flynn,Male,SNP hold,SNP,Con,71234,34567,7234,13456,5678,345,234,14620,,,0,0,0,0,0,0,234,0
